@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>रस Care - Ayurvedic Healthcare Management</title>
+    <meta name="description" content="Complete Ayurvedic healthcare management system for patient care, dosha analysis, diet planning, and medicine preparation" />
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">🌿</div>
+                    <h2>रस Care</h2>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#dashboard" class="nav-item active" data-page="dashboard">
+                    <span class="nav-icon">📊</span>
+                    Dashboard
+                </a>
+                <a href="#patient-registration" class="nav-item" data-page="patient-registration">
+                    <span class="nav-icon">👤</span>
+                    Patient Registration
+                </a>
+                <a href="#patient-list" class="nav-item" data-page="patient-list">
+                    <span class="nav-icon">👥</span>
+                    Patient List
+                </a>
+                <a href="#dosha-analysis" class="nav-item" data-page="dosha-analysis">
+                    <span class="nav-icon">🔍</span>
+                    Dosha Analysis
+                </a>
+                <a href="#diet-planning" class="nav-item" data-page="diet-planning">
+                    <span class="nav-icon">🥗</span>
+                    Diet Planning
+                </a>
+                <a href="#medicine-library" class="nav-item" data-page="medicine-library">
+                    <span class="nav-icon">💊</span>
+                    Medicine Library
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main id="main-content" class="main-content">
+            <!-- Dashboard Page -->
+            <div id="dashboard-page" class="page active">
+                <div class="page-header">
+                    <div class="header-icon">🌿</div>
+                    <div>
+                        <h1>Dashboard</h1>
+                        <p>Welcome to रस Care Healthcare Management</p>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-content">
+                            <div>
+                                <p class="stat-label">Total Patients</p>
+                                <p class="stat-value">156</p>
+                                <p class="stat-change positive">+12% from last month</p>
+                            </div>
+                            <div class="stat-icon">👥</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-content">
+                            <div>
+                                <p class="stat-label">Active Cases</p>
+                                <p class="stat-value">43</p>
+                                <p class="stat-change positive">+5% from last month</p>
+                            </div>
+                            <div class="stat-icon">⚡</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-content">
+                            <div>
+                                <p class="stat-label">Consultations Today</p>
+                                <p class="stat-value">8</p>
+                                <p class="stat-change positive">+2 from yesterday</p>
+                            </div>
+                            <div class="stat-icon">📅</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-content">
+                            <div>
+                                <p class="stat-label">Prescriptions</p>
+                                <p class="stat-value">89</p>
+                                <p class="stat-change positive">+18% from last month</p>
+                            </div>
+                            <div class="stat-icon">📄</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-charts">
+                    <div class="chart-card">
+                        <h3>Patient Dosha Distribution</h3>
+                        <div id="dosha-chart" class="chart-container">
+                            <div class="dosha-item">
+                                <div class="dosha-bar vata-bar" style="width: 35%"></div>
+                                <span>Vata: 35%</span>
+                            </div>
+                            <div class="dosha-item">
+                                <div class="dosha-bar pitta-bar" style="width: 40%"></div>
+                                <span>Pitta: 40%</span>
+                            </div>
+                            <div class="dosha-item">
+                                <div class="dosha-bar kapha-bar" style="width: 25%"></div>
+                                <span>Kapha: 25%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <h3>Recent Activities</h3>
+                        <div class="activities-list">
+                            <div class="activity-item">
+                                <div class="activity-icon">📅</div>
+                                <div class="activity-details">
+                                    <p class="activity-title">Rajesh Kumar</p>
+                                    <p class="activity-desc">Consultation • 2 hours ago</p>
+                                </div>
+                                <span class="status-badge completed">Completed</span>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon">📄</div>
+                                <div class="activity-details">
+                                    <p class="activity-title">Priya Sharma</p>
+                                    <p class="activity-desc">Prescription • 4 hours ago</p>
+                                </div>
+                                <span class="status-badge pending">Pending</span>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon">⏰</div>
+                                <div class="activity-details">
+                                    <p class="activity-title">Amit Patel</p>
+                                    <p class="activity-desc">Follow-up • 1 day ago</p>
+                                </div>
+                                <span class="status-badge scheduled">Scheduled</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Patient Registration Page -->
+            <div id="patient-registration-page" class="page">
+                <div class="page-header">
+                    <div class="header-icon">👤</div>
+                    <div>
+                        <h1>Patient Registration</h1>
+                        <p>Register a new patient in the system</p>
+                    </div>
+                </div>
+
+                <form id="patient-form" class="patient-form">
+                    <div class="form-grid">
+                        <div class="form-card">
+                            <h3>Personal Information</h3>
+                            <div class="form-group">
+                                <label for="name">Full Name *</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="age">Age *</label>
+                                    <input type="number" id="age" name="age" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="gender">Gender *</label>
+                                    <select id="gender" name="gender" required>
+                                        <option value="">Select gender</option>
+                                        <option value="male">Male</option>
+                                        <option value="female">Female</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="contact">Contact Number *</label>
+                                    <input type="tel" id="contact" name="contact" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">Email</label>
+                                    <input type="email" id="email" name="email">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="address">Address</label>
+                                <textarea id="address" name="address" rows="2"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-card">
+                            <h3>Health Information</h3>
+                            <div class="form-group">
+                                <label for="currentSymptoms">Current Symptoms</label>
+                                <textarea id="currentSymptoms" name="currentSymptoms" rows="3"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="healthHistory">Medical History</label>
+                                <textarea id="healthHistory" name="healthHistory" rows="3"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="medications">Current Medications</label>
+                                <textarea id="medications" name="medications" rows="2"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="allergies">Allergies</label>
+                                <textarea id="allergies" name="allergies" rows="2"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            👤 Register Patient
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Patient List Page -->
+            <div id="patient-list-page" class="page">
+                <div class="page-header">
+                    <div class="header-icon">👥</div>
+                    <div>
+                        <h1>Patient Management</h1>
+                        <p>View and manage registered patients</p>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-content">
+                            <div>
+                                <span class="stat-label">Total Patients</span>
+                                <p class="stat-value">4</p>
+                            </div>
+                            <div class="stat-icon">👥</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-content">
+                            <div>
+                                <span class="stat-label">Active Cases</span>
+                                <p class="stat-value">2</p>
+                            </div>
+                            <div class="stat-icon">📅</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-content">
+                            <div>
+                                <span class="stat-label">Follow-ups</span>
+                                <p class="stat-value">1</p>
+                            </div>
+                            <div class="stat-icon">📞</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-content">
+                            <div>
+                                <span class="stat-label">Completed</span>
+                                <p class="stat-value">1</p>
+                            </div>
+                            <div class="stat-icon">✉️</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="patient-directory">
+                    <h3>Patient Directory</h3>
+                    <div class="search-filters">
+                        <div class="search-box">
+                            <input type="text" id="patient-search" placeholder="Search by name, contact, or email...">
+                        </div>
+                        <select id="status-filter">
+                            <option value="all">All Status</option>
+                            <option value="active">Active</option>
+                            <option value="follow-up">Follow-up</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                    </div>
+
+                    <div class="patients-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Patient</th>
+                                    <th>Contact</th>
+                                    <th>Dosha Type</th>
+                                    <th>Last Visit</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="patients-tbody">
+                                <!-- Patients will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dosha Analysis Page -->
+            <div id="dosha-analysis-page" class="page">
+                <div class="page-header">
+                    <div class="header-icon">🔍</div>
+                    <div>
+                        <h1>Dosha Analysis</h1>
+                        <p>Analyze patient's constitutional type (Prakriti)</p>
+                    </div>
+                </div>
+
+                <div class="analysis-container">
+                    <div class="patient-selection">
+                        <h3>Select Patient</h3>
+                        <select id="analysis-patient-select">
+                            <option value="">Choose a patient for analysis</option>
+                        </select>
+                    </div>
+
+                    <div id="dosha-results" class="dosha-results" style="display: none;">
+                        <div class="dosha-chart-container">
+                            <h3>Dosha Distribution</h3>
+                            <div id="patient-dosha-chart" class="patient-dosha-chart">
+                                <div class="dosha-segment vata">
+                                    <span class="dosha-label">Vata</span>
+                                    <span class="dosha-percentage" id="vata-percentage">0%</span>
+                                </div>
+                                <div class="dosha-segment pitta">
+                                    <span class="dosha-label">Pitta</span>
+                                    <span class="dosha-percentage" id="pitta-percentage">0%</span>
+                                </div>
+                                <div class="dosha-segment kapha">
+                                    <span class="dosha-label">Kapha</span>
+                                    <span class="dosha-percentage" id="kapha-percentage">0%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="dosha-characteristics">
+                            <h3>Dominant Dosha Characteristics</h3>
+                            <div id="dominant-dosha-info" class="dosha-info">
+                                <!-- Will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Diet Planning Page -->
+            <div id="diet-planning-page" class="page">
+                <div class="page-header">
+                    <div class="header-icon">🥗</div>
+                    <div>
+                        <h1>Diet Planning</h1>
+                        <p>Create personalized diet plans based on Ayurvedic principles</p>
+                    </div>
+                </div>
+
+                <div class="diet-planning-container">
+                    <div class="diet-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="diet-patient-select">Select Patient</label>
+                                <select id="diet-patient-select">
+                                    <option value="">Choose a patient</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="season-select">Season (Ritu)</label>
+                                <select id="season-select">
+                                    <option value="spring">Spring (Vasant)</option>
+                                    <option value="summer">Summer (Grishma)</option>
+                                    <option value="monsoon">Monsoon (Varsha)</option>
+                                    <option value="autumn">Autumn (Sharad)</option>
+                                    <option value="winter">Winter (Shishir)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button id="generate-diet-btn" class="btn btn-primary">Generate Diet Plan</button>
+                    </div>
+
+                    <div id="diet-plan-results" class="diet-plan-results" style="display: none;">
+                        <h3>Recommended Diet Plan</h3>
+                        <div id="diet-recommendations" class="diet-recommendations">
+                            <!-- Will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Medicine Library Page -->
+            <div id="medicine-library-page" class="page">
+                <div class="page-header">
+                    <div class="header-icon">💊</div>
+                    <div>
+                        <h1>Medicine Library</h1>
+                        <p>Classical Ayurvedic formulations and preparations</p>
+                    </div>
+                </div>
+
+                <div class="medicine-library-container">
+                    <div class="search-filters">
+                        <div class="search-box">
+                            <input type="text" id="medicine-search" placeholder="Search medicines...">
+                        </div>
+                        <select id="dosha-filter">
+                            <option value="all">All Doshas</option>
+                            <option value="vata">Vata</option>
+                            <option value="pitta">Pitta</option>
+                            <option value="kapha">Kapha</option>
+                        </select>
+                    </div>
+
+                    <div id="medicines-grid" class="medicines-grid">
+                        <!-- Will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
